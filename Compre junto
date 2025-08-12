@@ -1,0 +1,652 @@
+<script>
+// ——— 1. DADOS INICIAIS ————————————————
+
+// Controle de Estoque
+const estoque = [
+  //                                 CHAVEIROS:
+  { codigo: "119876994", sku: "CHAV-19",    qtd: 7,  ativo: true },   // Controle PS5 Preto
+  { codigo: "119894077", sku: "CHAV-21",    qtd: 3,  ativo: true },   // Maverick 1972 Vermelho
+  { codigo: "131832557", sku: "CHAV-23",    qtd: 32, ativo: true },   // Bateria Vermelha
+  { codigo: "192605103", sku: "CHAV-51",    qtd: 72, ativo: true },   // Rolling Stones Lingua
+  { codigo: "199186489", sku: "CHAV-52",    qtd: 38, ativo: true },   // Kombi Azul
+  { codigo: "223081403", sku: "CHAV-57",    qtd: 0,  ativo: false},   // Guitarra Preta
+  { codigo: "232945899", sku: "CHAV-64",    qtd: 40, ativo: true },   // Moto Bronze
+  { codigo: "253645813", sku: "CHAV-71",    qtd: 9,  ativo: true },   // Pistão
+  { codigo: "254077458", sku: "CHAV-73",    qtd: 47, ativo: true },   // Nirvana
+  { codigo: "254077457", sku: "CHAV-74",    qtd: 34, ativo: true },   // Guns N' Roses
+  { codigo: "254077377", sku: "CHAV-75",    qtd: 39, ativo: true },   // AC/DC
+  { codigo: "254077453", sku: "CHAV-76",    qtd: 49, ativo: true },   // Iron Maiden Eddie
+  { codigo: "254077451", sku: "CHAV-77",    qtd: 26, ativo: true },   // Xbox
+  { codigo: "280379385", sku: "CHAV-79",    qtd: 60, ativo: true },   // Caveira Harley Davidson
+  { codigo: "280379382", sku: "CHAV-80",    qtd: 42, ativo: true },   // Logo Harley Davidson
+  { codigo: "334308057", sku: "CHAV-101",   qtd: 18, ativo: true },   // Caneca de Chopp
+  { codigo: "357247412", sku: "CHAV-103",   qtd: 6,  ativo: true },   // Bandeira do Brasil
+  { codigo: "357248513", sku: "CHAV-104",   qtd: 12, ativo: true },   // Mapa do Brasil
+  { codigo: "361542868", sku: "CHAV-105",   qtd: 27, ativo: true },   // Rota 66
+  { codigo: "255006179", sku: "KIT-CH-01",  qtd: 0,  ativo: false},   // Roda + Turbo + Pistão
+  { codigo: "334297096", sku: "KIT-CH-02",  qtd: 8,  ativo: true },   // Amortecedor + Turbo + Pistão
+
+  //                                 PULSEIRAS:
+  { codigo: "218564078", sku: "PULS48",     qtd: 3,  ativo: true },   // Meia Caveira 2D
+  { codigo: "218561753", sku: "PULS56",     qtd: 38, ativo: true },   // Baixo Preto 
+  { codigo: "225763370", sku: "PULS57-20",  qtd: 34, ativo: true },   // Violão Roxo 
+  { codigo: "225757687", sku: "PULS59",     qtd: 56, ativo: true },   // Caveira HD + Harley Logo
+  { codigo: "226178392", sku: "PULS63",     qtd: 40, ativo: true },   // Clave de Sol Preta
+  { codigo: "226172027", sku: "PULS65",     qtd: 22, ativo: true },   // Moto Prata 
+
+  //                                 BONÉS:
+  { codigo: "286098228", sku: "11778-39-85",qtd: 5,  ativo: true },   // Gasoline Preto com Aba Marrom
+  { codigo: "225401131", sku: "11778-39-38",qtd: 32, ativo: true },   // Gasoline Marrom com Aba Marrom
+  { codigo: "356907780", sku: "13045-39-38",qtd: 24, ativo: true },   // Motorcycle Co Marrom (Couro) e Marinho
+
+  //                                 CARTEIRAS:
+  { codigo: "318274846", sku: "12425-16",   qtd: 3,  ativo: true },   // Brasão Us 66 em relevo
+  { codigo: "287316016", sku: "12816-16-38",qtd: 3,  ativo: true },   // Mini Brasão 92
+
+  //                                 GARRAFAS:
+  { codigo: "347700048", sku: "30639",      qtd: 6,  ativo: true },   // AC/DC
+  { codigo: "347698758", sku: "30641",      qtd: 0,  ativo: false},   // Pink Floyd
+
+  //                                 OUTROS:
+  { codigo: "252325834", sku: "CNTL-INOX",  qtd: 30, ativo: true },   // Cantil Inox
+  { codigo: "58204374",  sku: "CP-SHOT",    qtd: 0,  ativo: false},   // Shot Caveira
+  { codigo: "361072140", sku: "202212",     qtd: 25, ativo: true },   // Touca Preta
+  { codigo: "361068766", sku: "202214",     qtd: 21, ativo: true },   // Luva Preta
+
+];
+
+// Packs Surpresa
+const packs = [
+
+  {
+    nome: "Pack Surpresa 3 Bodies Bebê Estampados",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/349427577/box-surpresa-body-ofav19p333.png",
+    prefix: "KIT-BB",
+    triggerKeyword: "Body Bebê",
+    price: 39.97,
+    options: {
+      variation: ["Menino", "Menina"],
+      size:      ["P", "M", "G", "GG"],
+      codes: {
+        Menino: { P:"349427780", M:"349427838", G:"349427868", GG:"349427904" },
+        Menina: { P:"349427996", M:"349428036", G:"349428061", GG:"349428095" }
+      }
+    }
+  },
+  {
+    nome: "Pack Surpresa 3 Camisetas Infantis Estampadas",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/349439407/box-surpresa-infantil-dtcy7yu899.png",
+    prefix: "KIT-3CI",
+    triggerKeyword: "Infantil",
+    price: 39.97,
+    options: {
+      variation: null,
+      size:      ["01","02","04","06"],
+      codes: { "01":"349439713","02":"349439771","04":"349439814","06":"349439914" }
+    }
+  },
+  {
+    nome: "Pack Surpresa 3 Camisetas Juvenis Estampadas",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/349452988/box-surpresa-juvenil-5drxlceuiy.png",
+    prefix: "KIT-3CJ",
+    triggerKeyword: "Juvenil",
+    price: 39.97,
+    options: {
+      variation: null,
+      size:      ["08","10","12","14"],
+      codes: { "08":"349452995","10":"349452994","12":"349452992","14":"349452989" }
+    }
+  }
+
+];
+
+// Catálogo de produtos individuais
+let produtosCJ = [
+
+  {
+    nome: "Pulseira Em Couro e AÃ§o InoxidÃ¡vel Moto Prata",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/226172027/puls65-pulseira-moto-cromada-frente1-s5z7lbvyi2.jpg",
+    preco: 22.47,
+    codigo: "226172027",
+    sku: "PULS65",
+    keywords: [ "Moto" ]
+  },
+  {
+    nome: "Touca Peluciada PV Premium - Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/361072140/img_5961-a7l05a3k84.png",
+    preco: 19.97,
+    codigo: "361072140",
+    sku: "202212",
+    keywords: [ "Moletom" ]
+  },    
+  {
+    nome: "Luva BÃ¡sica - Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/361068766/img_6065-0ns6d914ed.png",
+    preco: 14.97,
+    codigo: "361068766",
+    sku: "202214",
+    keywords: [ "Moletom" ]
+  },  
+  {
+    nome: "Pulseira Em Couro e AÃ§o InoxidÃ¡vel ViolÃ£o Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/225763368/puls57-pulseira-viol-o-preta-frente-u55xz33snd.jpg",
+    preco: 21.27,
+    codigo: "225763370",
+    sku: "PULS57-20",
+    keywords: [ "ViolÃ£o" ]
+  },
+  {
+    nome: "BonÃ© Trucker Motorcycle Co Aba em Couro SintÃ©tico Marrom e Marinho",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/356907780/bon--trucker-motorcycle-co-aba-em-couro-sint-tico---marrom-e-marinho--1--pe7zgmsxhe.png",
+    preco: 119.97,
+    codigo: "356907780",
+    sku: "13045-39-38",
+    keywords: [ "Route", "Rota", "Moto" ]
+  },
+  {
+    nome: "Pulseira Em Couro e AÃ§o InoxidÃ¡vel Baixo Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/218561753/puls56-pulseira-couro-baixo-outra-frente-3rp6qsnraf.jpg",
+    preco: 24.97,
+    codigo: "218561753",
+    sku: "PULS56",
+    keywords: [ "Baixo", "Bass" ]
+  },
+  {
+    nome: "Garrafa Cantil TÃ©rmica ACDC Oficial",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/347700048/garrafa-cantil-t-rmica-acdc--oficial-3-w7r3id74go.png",
+    preco: 89.97,
+    codigo: "347700048",
+    sku: "30639",
+    keywords: [ "ACDC", "AC/DC" ]
+  },
+  {
+    nome: "Garrafa Cantil TÃ©rmica Pink Floyd Oficial",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/347698758/garrafa-cantil-pink-floyd-the-dark-side-of-the-moon-w2pd6r5b4o.png",
+    preco: 89.97,
+    codigo: "347698758",
+    sku: "30641",
+    keywords: [ "Pink Floyd" ]
+  },
+  {
+    nome: "Chaveiro Metal Motorcycle Rota 66",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/361542868/img_5952-zl8h52a5jl.png",
+    preco: 8.97,
+    codigo: "361542868",
+    sku: "CHAV-105",
+    keywords: [ "Moto" ]
+  },
+  {
+    nome: "Chaveiro ACDC Emborrachado",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/254077377/chaveiro-acdc-emborrachado-frente-7zajsk6h2f.png",
+    preco: 8.07,
+    codigo: "254077377",
+    sku: "CHAV-75",
+    keywords: [ "ACDC", "AC/DC" ]
+  },
+  {
+    nome: "Chaveiro Controle PlayStation 5 Emborrachado Preto",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/119876994/4d55fba6c9.jpg",
+    preco: 8.97,
+    codigo: "119876994",
+    sku: "CHAV-19",
+    keywords: [ "PS5" ]
+  },
+  {
+    nome: "Chaveiro Nirvana Emborrachado",
+    img: "https://cdn.awsli.com.br/1274/1274265/produto/254077458/chaveiro-nirvana-emborrachado-wjeke1r4f9.jpg",
+    preco: 8.07,
+    codigo: "254077458",
+    sku: "CHAV-73",
+    keywords: [ "Nirvana" ]
+  },
+  {
+    nome: "Chaveiro Guns N Roses Emborrachado",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/254077457/chaveiro-guns-emborrachado-i45nzpmp5h.jpg",
+    preco: 8.07,
+    codigo: "254077457",
+    sku: "CHAV-74",
+    keywords: [ "Guns", "Roses" ]
+  },
+  {
+    nome: "Chaveiro Harley Davidson Caveira Emborrachado",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/280379385/chav-79-chaveiro-harley-davidson-caveira-emborrachado-ll3818pfmt.jpg",
+    preco: 8.07,
+    codigo: "280379385",
+    sku: "CHAV-79",
+    keywords: [ "Moto", "Caveira", "Harley" ]
+  },
+  {
+    nome: "Chaveiro Harley Davidson Logo Emborrachado",
+    img: "https://cdn.awsli.com.br/150x150/1274/1274265/produto/280379382/chav-80-chaveiro-harley-davidson-logo-emborrachado-frente2-34pawogqd6.jpg",
+    preco: 8.07,
+    codigo: "280379382",
+    sku: "CHAV-80",
+    keywords: [ "Moto" ]
+  },  
+  {
+    nome: "BonÃ© Trucker Gasoline Marrom",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/225401131/bone-trucker-gasoline-e51sbi7b0l.png",
+    preco: 119.97,
+    codigo: "225401131",
+    sku: "11778-39-38",
+    keywords: [ "Moto", "Piston" ]
+  },
+  {
+    nome: "Chaveiro Controle Xbox Emborrachado",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/254077451/chaveiro-controle-xbox-emborrachado-tifdqn55ho.jpg",
+    preco: 8.07,
+    codigo: "254077451",
+    sku: "CHAV-77",
+    keywords: [ "Xbox" ]
+  },
+  {
+    nome: "Chaveiro Metal Bateria Vermelha",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/131832557/c763a3f7a3.jpg",
+    preco: 8.97,
+    codigo: "131832557",
+    sku: "CHAV-23",
+    keywords: [ "Bateria" ]
+  },
+  {
+    nome: "Chaveiro Metal Rolling Stones",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/192605103/45f02424fe.jpg",
+    preco: 8.97,
+    codigo: "192605103",
+    sku: "CHAV-51",
+    keywords: [ "Rolling Stones" ]
+  },
+  {
+    nome: "Pulseira Em Couro e Inox Caveira Harley Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/225757687/puls59-pulseira-caveira-harley-preta-frente-ujinalj5yb.jpg",
+    preco: 21.27,
+    codigo: "225757687",
+    sku: "PULS59",
+    keywords: [ "Moto", "Jaqueta", "Ride" ]
+  },
+  {
+    nome: "Chaveiro Metal PistÃ£o Carro",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/253645813/chav-71-chaveiro-pist-o-carro-wlpfxzahpd.png",
+    preco: 17.07,
+    codigo: "253645813",
+    sku: "CHAV-71",
+    keywords: [ "Fusca", "Kombi", "piston", "Gasolin", "Fuel", "Rachador", "Route", "Opala", "Rural", "Passat", "Gol", "Ford", "Mad Guy", "Chevette" ]
+  },
+  {
+    nome: "Pack 3 Chaveiros de Metal Amantes de Carros",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/255006179/kit-2p8vt6yx0o.jpg",
+    preco: 39.97,
+    codigo: "255006179",
+    sku: "KIT-CH-01",
+    keywords: [ "Fusca", "Kombi", "piston", "Gasolin", "Fuel", "Rachador", "Route", "Opala", "Rural", "Passat", "Gol", "Ford", "Mad Guy", "Chevette" ]
+  },
+  {
+    nome: "Chaveiro Metal Kombi Azul",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/199186489/tmpchaveirokombiazul-eb3648abcd.jpg",
+    preco: 8.97,
+    codigo: "199186489",
+    sku: "CHAV-52",
+    keywords: [ "Kombi" ]
+  },
+  {
+    nome: "Copo de Shot Caveira",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/58204374/0ebda64fc0.jpg",
+    preco: 7.97,
+    codigo: "58204374",
+    sku: "CP-SHOT",
+    keywords: [ "Cerveja", "Beer", "Cachaça" ]
+  },
+  {
+    nome: "Chaveiro Iron Maiden Emborrachado",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/254077453/chaveiro-iron-maiden-emborrachado-60h1nzvkr0.jpg",
+    preco: 8.07,
+    codigo: "254077453",
+    sku: "CHAV-76",
+    keywords: [ "Iron" ]
+  },
+  {
+    nome: "Bone Trucker Gasoline - Marrom e Preto",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/286098228/bon--trucker-gasoline-marrom-e-preto-3-qwnz08t65u.png",
+    preco: 119.97,
+    codigo: "286098228",
+    sku: "11778-39-85",
+    keywords: [ "Gasolin", "Moto", "Jaqueta" ]
+  },
+  {
+    nome: "Chaveiro Metal Guitarra Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/223081403/guitarra-preta-frente-fva0a2aja6.jpg",
+    preco: 9.97,
+    codigo: "223081403",
+    sku: "CHAV-57",
+    keywords: [ "Guitarra" ]
+  },
+  {
+    nome: "Chaveiro Metal Bandeira do Brasil",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/357247412/chaveiro-metal-bandeira-do-brasil-frente-3ly4o577bc.png",
+    preco: 8.97,
+    codigo: "357247412",
+    sku: "CHAV-103",
+    keywords: [ "Brasil", "Copa" ]
+  },
+  {
+    nome: "Chaveiro Metal Mapa do Brasil",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/357248513/chaveiro-metal-mapa-do-brasil-frente--1--cc4rvg5ija.png",
+    preco: 8.97,
+    codigo: "357248513",
+    sku: "CHAV-104",
+    keywords: [ "Brasil", "Copa" ]
+  },
+  {
+    nome: "Pulseira Em Couro e Inox Caveira Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/218564078/puls48-pulseira-caveira-desenho-frente-vlzm298fm8.jpg",
+    preco: 22.47,
+    codigo: "218564078",
+    sku: "PULS48",
+    keywords: [ "Caveira", "Skull" ]
+  },
+  {
+    nome: "Pulseira Em Couro e Inox Clave de Sol Preta",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/226178392/puls63-pulseira-nota-clave-de-sol-frente-preta-bji7y6ektm.jpg",
+    preco: 21.27,
+    codigo: "226178392",
+    sku: "PULS63",
+    keywords: [ "Baixo", "Violão", "Guitarra", "Bateria" ]
+  },
+  {
+    nome: "Carteira Porta Nota Brasao Us 66",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/50570941/12425-carteira-porta-notas-bras-o-preta-sk8vtytdyk.jpg",
+    preco: 54.97,
+    codigo: "318274846",
+    sku: "12425-16",
+    keywords: [ "" ]
+  },
+  {
+    nome: "Carteira Aberta Recorte Marrom",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/287316016/12816-16-38-frente-if4yb1ny2c.jpg",
+    preco: 70.52,
+    codigo: "287316016",
+    sku: "12816-16-38",
+    keywords: [ "" ]
+  },
+  {
+    nome: "Chaveiro Metal Moto",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/232945899/moto-frente-eeuunor5gh.gif",
+    preco: 8.97,
+    codigo: "232945899",
+    sku: "CHAV-64",
+    keywords: [ "Moto", "Motorcycle", "Ride" ]
+  },
+  {
+    nome: "Chaveiro Metal Caneca de Cerveja",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/334308057/chav-101chaveiro-metal-caneca-de-cerveja-frente-y8uoht2y5t.jpg",
+    preco: 8.97,
+    codigo: "334308057",
+    sku: "CHAV-101",
+    keywords: [ "Cerveja", "Beer", "Torresmo" ]
+  },
+  {
+    nome: "Pack 3 Chaveiros de Metal Amantes de Carros",
+    img: "https://cdn.awsli.com.br/2500x2500/1274/1274265/produto/334297096/kit-ch-02-pack-3-chaveiros-de-metal-amantes-de-carros-frente-cwtvtx1p9m.jpg",
+    preco: 39.97,
+    codigo: "334297096",
+    sku: "KIT-CH-02",
+    keywords: [ "Fusca", "Kombi", "piston", "Gasolin", "Fuel", "Rachador", "Route", "Opala", "Rural", "Passat", "Gol", "Ford", "Mad Guy", "Chevette" ]
+  }
+
+];
+
+// ——— 2. NORMALIZAÇÃO E SANITIZAÇÃO DE TEXTOS —————
+
+// Função para corrigir encoding e remover acentos
+function cleanText(str) {
+  try {
+    // Caso o texto venha URI-encoded
+    str = decodeURIComponent(str);
+  } catch (e) { /* não estava codificado, ok */ }
+
+  return str
+    .normalize('NFD')                       // separa letras e diacríticos
+    .replace(/[\u0300-\u036f]/g, '')        // remove acentos
+    .trim();
+}
+
+// Sanitiza nomes e keywords
+produtosCJ = produtosCJ.map(prod => {
+  prod.nome = cleanText(prod.nome);
+  prod.keywords = (prod.keywords || [])
+    .map(kw => cleanText(kw))
+    .filter(kw => kw.length > 0);
+  return prod;
+});
+
+packs.forEach(pack => {
+  pack.nome = cleanText(pack.nome);
+});
+
+// ——— 3. MAPS PARA LOOKUP EFICIENTE ——————————
+
+const estoqueMap     = new Map();
+const estoqueSkuMap  = new Map();
+
+estoque.forEach(item => {
+  const code = String(item.codigo);
+  estoqueMap.set(code, item);
+  estoqueSkuMap.set(item.sku, item);
+});
+
+// ——— 4. UTILITÁRIAS ATUALIZADAS —————————————
+
+function t(codigo) {
+  return estoqueMap.get(String(codigo)) || null;
+}
+
+function a(codigo) {
+  const item = t(codigo);
+  return item ? item.qtd : 0;
+}
+
+function v(codigo) {
+  const item = t(codigo);
+  return !!(item && item.ativo);
+}
+
+// Gera string pronta para IDs
+function s(text) {
+  return cleanText(text)
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-]/g, '');
+}
+
+// Retorna o código do pack conforme primeira opção
+function y(pack) {
+  return pack.options.variation
+    ? pack.options.codes[ pack.options.variation[0] ][ pack.options.size[0] ]
+    : pack.options.codes[ pack.options.size[0] ];
+}
+
+// Uniformiza produto ou pack em { codigo, sku }
+function u(item) {
+  if (item.options && item.options.codes) {
+    const code = y(item);
+    const skuEntry = estoqueMap.get(code);
+    return {
+      codigo: code,
+      sku: skuEntry ? skuEntry.sku : String(code)
+    };
+  }
+  const skuEntry = t(item.codigo);
+  return {
+    codigo: item.codigo,
+    sku: skuEntry ? skuEntry.sku : String(item.codigo)
+  };
+}
+
+// ——— 5. GERAÇÃO DE HTML —————————————————————
+
+function renderPack(pack) {
+  const { codigo } = u(pack);
+  const priceStr = pack.price.toFixed(2).replace('.', ',');
+  const variationSelect = pack.options.variation
+    ? `<label>Variação:
+         <select class="pack-variation">
+           ${pack.options.variation.map(v => `<option>${v}</option>`).join('')}
+         </select>
+       </label>`
+    : '';
+  const sizeSelect = `<label>Tamanho:
+           <select class="pack-size">
+             ${pack.options.size.map(sz => `<option>${sz}</option>`).join('')}
+           </select>
+         </label>`;
+
+  return `
+<div class="compre-pro caixa-sombreada pack-sugerido" data-prefix="${pack.prefix}">
+  <div class="chaveiro-junto">
+    <div id="${s(pack.prefix)}" class="inside">
+      <div class="comprejuntoimg">
+        <img src="${pack.img}" alt="${pack.nome}">
+      </div>
+      <div class="infobtn">
+        <div class="info-sug">
+          <span>Por mais <strong>R$ ${priceStr}</strong> aproveite e leve também:</span>
+          <strong>${pack.nome}</strong>
+        </div>
+        <div class="pack-form">
+          ${variationSelect}
+          ${sizeSelect}
+        </div>
+        <div class="aproveitar">
+          <a href="https://www.artrock.com.br/carrinho/produto/${codigo}/adicionar/" class="botao principal">
+            Adicionar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`.trim();
+}
+
+function renderProduto(prod) {
+  const { codigo } = u(prod);
+  const priceStr = (prod.preco || 0).toFixed(2).replace('.', ',');
+
+  return `
+<div class="compre-pro caixa-sombreada">
+  <div class="chaveiro-junto">
+    <div id="chav-${s(prod.nome)}" class="inside">
+      <div class="comprejuntoimg">
+        <img src="${prod.img}" alt="${prod.nome}">
+      </div>
+      <div class="infobtn">
+        <div class="info-sug">
+          <span>Por mais <strong>R$ ${priceStr}</strong> aproveite e leve também:</span>
+          <strong>${prod.nome}</strong>
+        </div>
+        <div class="aproveitar">
+          <a href="https://www.artrock.com.br/carrinho/produto/${codigo}/adicionar/" class="botao principal">
+            Adicionar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`.trim();
+}
+
+// ——— 6. LÓGICA PRINCIPAL DE “COMPRE JUNTO” ——————————
+
+$(function(){
+  // Extrai SKUs já no carrinho
+  const cartRows = $('.tabela-carrinho .produto-info');
+  if (!cartRows.length) return;
+
+  const inCart = cartRows.map((_, row) => {
+    const fullCode = $(row).find('ul li:nth-child(1) span strong').text().trim();
+    const skuPart  = fullCode.split('-')[1] || '';
+    const sku = estoqueMap.get(fullCode)?.sku || fullCode;
+    return sku;
+  }).get();
+
+  // Sugestões de produtos individuais
+  const sugestoesProd = produtosCJ
+    .filter(prod => {
+      const { sku, codigo } = u(prod);
+      if (inCart.includes(sku)) return false;
+      if (!v(codigo) || a(codigo) < 1) return false;
+      // checa se alguma keyword bate com título dos itens do carrinho
+      return prod.keywords.some(kw =>
+        cartRows.toArray().some(row =>
+          $(row).find('a').first().text().toLowerCase().includes(kw.toLowerCase())
+        )
+      );
+    })
+    .map(renderProduto);
+
+  // Sugestões de packs conforme keywords no carrinho
+  function suggestPack(trigger) {
+    packs
+      .filter(pack =>
+        pack.triggerKeyword &&
+        pack.triggerKeyword.toLowerCase().includes(trigger)
+      )
+      .forEach(pack => {
+        const sku = u(pack).sku;
+        if (!inCart.includes(sku)) {
+          sugestoesPacks.push(renderPack(pack));
+        }
+      });
+  }
+
+  const codesInCart = cartRows.map((_, row) =>
+    $(row).find('ul li:nth-child(1) span strong').text().toLowerCase()
+  ).get();
+
+  const sugestoesPacks = [];
+  if (codesInCart.some(c => c.includes('body')))     suggestPack('body');
+  if (codesInCart.some(c => c.includes('infantil'))) suggestPack('infantil');
+  if (codesInCart.some(c => c.includes('juvenil')))  suggestPack('juvenil');
+
+  // Mount no DOM
+  const allSugestoes = [...sugestoesPacks, ...sugestoesProd];
+  if (!allSugestoes.length) return;
+
+  let $container = $('#CompreJunto');
+  if (!$container.length) {
+    $container = $('<div id="CompreJunto"></div>').css('position','relative');
+    const target = $('div.finalizar-compra').first();
+    (target.length ? target : $('body')).prepend($container);
+  }
+
+  const $items = $(allSugestoes.join(''));
+  $container.empty().append($items);
+
+  // botão “Ver Mais” para esconder além dos 2 primeiros
+  if ($items.length > 2) {
+    $items.slice(2).hide();
+    const $toggle = $('<button id="toggleBtn">Ver Mais</button>').css({
+      position: 'absolute', right: '16px', bottom: '16px'
+    }).appendTo($container);
+
+    let expanded = false;
+    $toggle.on('click', () => {
+      expanded
+        ? $items.slice(2).hide()
+        : $items.show();
+      expanded = !expanded;
+      $toggle.text(expanded ? 'Ver Menos' : 'Ver Mais');
+    });
+  }
+
+  // atualiza link do pack ao mudar variação/tamanho
+  $container.on('change','.pack-variation, .pack-size', function(){
+    const $wrap = $(this).closest('.pack-sugerido');
+    const prefix = $wrap.data('prefix');
+    const pack = packs.find(p => p.prefix === prefix);
+    const code = pack.options.variation
+      ? pack.options.codes[ $wrap.find('.pack-variation').val() ][ $wrap.find('.pack-size').val() ]
+      : pack.options.codes[ $wrap.find('.pack-size').val() ];
+    $wrap.find('a.botao.principal')
+         .attr('href', `https://www.artrock.com.br/carrinho/produto/${code}/adicionar/`);
+  });
+});
+</script>
